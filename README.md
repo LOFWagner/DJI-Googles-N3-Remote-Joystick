@@ -1,96 +1,113 @@
 # DJI Goggles N3 Virtual Joystick (Android + Windows)
 
-Control a **DJI Goggles N3** (even with a broken physical 5D joystick) over USB-C using an **eyes-free Android touch joystick** or a **Windows keyboard/GUI remote**.
-
-Works natively with both the **stock DJI O4 menu** and **[OpenN3Display](https://github.com/nitinbngowda/OpenN3Display) Analog FPV menus** — with zero `/vendor` or UI modifications required. *(Also uses the same Linux input keycodes as a rooted DJI Goggles 3.)*
+Broke the 5D joystick on your **DJI Goggles N3**? This app lets you control all goggles menus (both the **stock DJI O4 menu** and **OpenN3Display Analog FPV**) using your **Android phone over USB-C** — designed to be used **blindfolded while wearing the goggles** — or from a **Windows PC**.
 
 ---
 
-## Features
+## Easy Step-by-Step Setup Guide (No Coding Needed)
 
-### Android App (`N3Joystick.apk`)
-Built to be used **blindfolded while wearing your goggles**:
-- **Dynamic-anchor touchfield:** Touch anywhere on the main pad to set the virtual stick center under your thumb — no need to hunt for buttons.
-- **Pull Up / Down / Left / Right** past the deadzone to step through menus with crisp haptic feedback (hold pulled out to auto-repeat, recenter or lift to stop).
-- **Quick tap anywhere** → **OK / Center** (`event0`, key `28`).
-- **Two-finger tap anywhere** → **Back** (`event0`, key `158`).
-- **Full-width bottom bezel Back bar** → tap for **Back**, or **press & hold** (buzzes at `1.2 s` to confirm long-press to exit Analog back to O4).
-- **Physical Volume buttons** → tactile eyes-free backup: **Vol +** = OK, **Vol −** = Back (holdable).
-- **Pure USB-C ADB (`shell,v2,raw:sh`):** Zero external dependencies (~25 KB APK), keeps screen awake, edge-to-edge safe on Android 15/16, includes a toggleable copyable **Debug Log**.
-
-### Windows App (`n3_joystick.py`)
-- Persistent `adb shell` pipe for instant, low-latency input.
-- **Arrow keys / W A S D** → Up / Down / Left / Right.
-- **Enter / Space** → OK.
-- **Esc / Backspace** → Back.
-- Click-and-hold any on-screen button for real press-and-hold behavior.
+### What you need
+- **DJI Goggles N3** *(also works on rooted Goggles 3)*
+- A **Windows PC** (only needed once for initial setup)
+- An **Android phone** + a **USB-C data cable** *(a charging-only cable won't work)*
 
 ---
 
-## Prerequisites
-
-1. **Rooted DJI Goggles N3** with ADB enabled:
-   - Recommended: **firmware `01.00.0900`** with **Persistent Root** installed via [OpenN3Display](https://github.com/nitinbngowda/OpenN3Display) (or [OpenDJI](https://github.com/LAP87/OpenDJI)), so root ADB comes up automatically ~8 seconds after every boot with no PC needed.
-   - *(Note: DJI Goggles N3 has no Wi-Fi or Bluetooth hardware, so connection is over USB-C.)*
-2. A **USB-C data cable** between your Android phone (or Windows PC) and the goggles.
-
----
-
-## Download & Install (Android)
-
-1. Download **`N3Joystick.apk`** from the latest **[GitHub Release](../../releases)** (or from the **Actions** tab workflow artifacts).
-2. Install the APK on your Android phone.
-3. Power on the Goggles N3 and **wait ~8–10 seconds** for Persistent Root to enable ADB.
-4. Plug the goggles into your phone via USB-C and open **N3 Joystick**.
-
-### Android USB-C connection tips
-- **If DJI Fly keeps popping up:** Go to **Android Settings → Apps → DJI Fly → Open by default → Clear default preferences** and force-stop DJI Fly.
-- **If the app says "No USB device seen":** Swipe down the Android notification shade, tap the **USB Preferences** notification, and toggle **"USB controlled by"** (for example, on Pixel 10 Pro switching to **"Connected device"** brings up `2ca3:0020 (adb=Y)`). Then tap **Connect** in N3 Joystick.
-- **Analog DVR note:** While USB is plugged into a phone or PC, the goggles expose their SD card as USB Mass Storage, so unplug USB before starting SD card DVR recording.
+### Step 1 — Put your Goggles N3 on firmware `01.00.0900` *(one-time)*
+1. Download and open **[DJI Assistant 2 (Consumer Drones Series)](https://www.dji.com/downloads/softwares/dji-assistant-2-consumer-drones-series)** on your PC.
+2. Turn on your Goggles N3 and plug them into your PC via USB-C.
+3. Click your **DJI Goggles N3** → **Firmware Update**.
+4. Find **`V01.00.0900`** in the list and click **Upgrade** (or **Downgrade** if you are on a newer version).
+   - **Important:** Pick **`V01.00.0900`** specifically — do **not** update to `01.00.1000` or newer.
+5. Wait for the update to finish and reboot, then **close DJI Assistant 2**.
 
 ---
 
-## Usage (Windows)
+### Step 2 — Enable Persistent Root with OpenN3Display *(one-time)*
+This lets your goggles accept USB-C control automatically every time you turn them on, without needing a PC again.
 
-Make sure Python 3 and `adb` (Android Platform-Tools) are installed, then double-click [`launch.bat`](launch.bat) or run:
+1. Download the portable Windows ZIP from **[OpenN3Display Releases](https://github.com/nitinbngowda/OpenN3Display/releases)**, unzip it, and open `OpenN3Display.exe`.
+2. With your goggles powered on and plugged into your PC:
+   - If the app asks to install a USB driver (Zadig), follow its on-screen steps (select **only `Interface 4` / `MI_04` → `WinUSB`**).
+   - Click **Connect**.
+3. Open the **Analog** tab and click **Install** (make sure the goggles battery is at least 40%).
+4. Restart the goggles when prompted.
 
-```powershell
-python n3_joystick.py
-```
-
----
-
-## Building the APK from source
-
-No Gradle or external libraries needed — only **JDK 11+** and the **Android SDK** (`build-tools` + `platforms`).
-
-### Linux / macOS
-```bash
-export ANDROID_HOME=/path/to/android-sdk
-bash android/build_apk.sh
-```
-
-### Windows (PowerShell)
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File android\build_apk.ps1
-```
-
-The signed APK is written to `android/N3Joystick.apk`.
-
-### Automated GitHub Actions builds & releases
-- Every push and pull request runs `.github/workflows/build-apk.yml` and uploads `N3Joystick.apk` as a build artifact.
-- Pushing a version tag (e.g. `git tag v1.0.0 && git push --tags`) automatically builds and publishes a **GitHub Release** with `N3Joystick.apk` attached.
-- *(Optional)* For consistent release signatures across updates, add repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASS`, `KEY_ALIAS`, and `KEY_PASS`.
+*(Now your goggles automatically enable USB control ~10 seconds after every power-on — and you also get native 5.8 GHz Analog FPV as a bonus!)*
 
 ---
 
-## Input mapping reference (N3 `e3t_zv300`)
+### Step 3 — Install the Joystick App on your Android Phone
+1. On your Android phone, open the **[Latest Release](https://github.com/LOFWagner/DJI-Googles-N3-Remote-Joystick/releases/latest)** and download **`N3Joystick.apk`**.
+2. Tap the downloaded file to install it *(if Android warns about unknown apps, allow installation from your browser/files app)*.
+3. **Recommended if you have DJI Fly installed:** Go to **Phone Settings → Apps → DJI Fly → Open by default → Clear default preferences** (and tap **Force stop**) so DJI Fly doesn't pop up every time you plug in your goggles.
+
+---
+
+### Step 4 — Plug In & Control Your Goggles
+1. Turn on your Goggles N3 and **wait ~10 seconds** for them to finish booting.
+2. Plug your Android phone into the goggles with a **USB-C data cable** and open **N3 Joystick**.
+3. **If the app says *"No USB device seen"* (or DJI Fly tries to open):**
+   - Swipe down from the top of your phone screen and tap the **USB notification** (*USB Preferences*).
+   - Change **"USB controlled by"** to the other option *(for example, on Google Pixel 10 Pro, selecting **"Connected device"** makes the goggles appear)*.
+   - Switch back to **N3 Joystick**, tap **Connect**, and tap **OK** on the USB permission popup.
+4. Once the top bar turns green (**Connected to DJI Goggles N3**), put your goggles on and use the phone blindfolded:
+
+| Gesture on phone | Action on goggles |
+|---|---|
+| **Touch anywhere & pull** Up / Down / Left / Right | Move 5D joystick *(keep holding to scroll; crisp haptic tick on every step)* |
+| **Quick tap** anywhere in the middle | **OK** (center press) |
+| **Bottom red bar** (feel the bottom edge of your phone) | **Back** *(hold 1.2s until the strong buzz to exit Analog back to O4)* |
+| **Two-finger tap** anywhere | **Back** |
+| **Phone Volume + / Volume −** buttons | **OK** / **Back** *(physical tactile backup; Vol − is holdable)* |
+
+> **Tip for Analog DVR recording:** While USB is plugged into a phone or PC, the goggles share their SD card over USB, so SD card recording won't start. Use your phone to switch quads, change settings, or launch Analog, then **unplug the USB-C cable before flying/recording**.
+
+---
+
+## Using the Windows PC Joystick Instead
+
+If you just want to control the goggles from a Windows PC (with ADB enabled):
+1. Make sure **Python 3** and **ADB** (Android Platform-Tools) are installed.
+2. Double-click [`launch.bat`](launch.bat) or run `python n3_joystick.py`.
+3. Use **Arrow keys / W A S D** (move), **Enter / Space** (OK), **Esc / Backspace** (Back), or click-and-hold the on-screen buttons.
+
+---
+
+## Technical Details & Building from Source
+
+### How it works
+- **Zero UI or `/vendor` mods needed for the joystick:** The app connects directly to the goggles' rooted `adbd` over USB-C using Android's `UsbManager` and ADB `shell,v2,raw:sh`, injecting standard Linux `evdev` events via `sendevent`.
+- **Android APK:** ~25 KB pure Java, zero external libraries, keeps screen awake, edge-to-edge safe on Android 15/16, includes a toggleable copyable **Debug Log** (tap **Log** in the top bar).
+- **Note on wireless:** The DJI Goggles N3 physically has no Wi-Fi or Bluetooth radio, so phone control requires a USB-C cable (or a separate USB-C Wi-Fi SBC bridge).
+
+### Input mapping (`e3t_zv300` / Goggles N3 & Goggles 3)
 
 | Control | Device | Linux `EV_KEY` code |
 |---|---|---|
 | Up / Down / Left / Right | `/dev/input/event3` (`omc_keys`) | `103` / `108` / `105` / `106` |
 | OK (5D Center) | `/dev/input/event0` (`gpio_keys`) | `28` (`KEY_ENTER`) |
 | Back | `/dev/input/event0` (`gpio_keys`) | `158` (`KEY_BACK`) |
+
+### Build the APK locally (no Gradle required)
+Requires **JDK 11+** and the **Android SDK** (`build-tools` + `platforms`).
+
+- **Linux / macOS:**
+  ```bash
+  export ANDROID_HOME=/path/to/android-sdk
+  bash android/build_apk.sh
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File android\build_apk.ps1
+  ```
+
+The signed APK is written to `android/N3Joystick.apk`.
+
+### Automated GitHub Actions builds & releases
+- Every push and pull request runs [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) and uploads `N3Joystick.apk` as a workflow artifact.
+- Pushing a version tag (e.g. `git tag -a v1.1.0 -m "Release v1.1.0" && git push origin v1.1.0`) automatically builds and publishes a **GitHub Release** with `N3Joystick.apk` attached.
+- *(Optional)* To sign CI releases with a consistent key across updates, add repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASS`, `KEY_ALIAS`, and `KEY_PASS`.
 
 ---
 
