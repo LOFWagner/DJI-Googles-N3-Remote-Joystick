@@ -2,6 +2,10 @@
 
 Broke the 5D joystick on your **DJI Goggles N3**? This app lets you control all goggles menus (both the **stock DJI O4 menu** and **OpenN3Display Analog FPV**) using your **Android phone over USB-C** — designed to be used **blindfolded while wearing the goggles** — or from a **Windows PC**.
 
+<p align="center">
+  <img src="docs/android-joystick.png" alt="N3 Joystick Android App" width="280" />
+</p>
+
 ---
 
 ## Easy Step-by-Step Setup Guide (No Coding Needed)
