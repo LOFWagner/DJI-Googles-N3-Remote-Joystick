@@ -115,4 +115,4 @@ The signed APK is written to `android/N3Joystick.apk`.
 
 Built on the open-source DJI Goggles N3 research from [OpenN3Display](https://github.com/nitinbngowda/OpenN3Display) and [OpenDJI](https://github.com/LAP87/OpenDJI). Unofficial community project, not affiliated with DJI — use at your own risk.
 
-Licensed under the [MIT License](LICENSE).
+Licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
